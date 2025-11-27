@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="projects.xsl"?>
+
+<portfolio>
+    <student>
+        <name>Deeksha Shetty</name>
+        <course>Computer Science and Engineering</course>
+        <college>Malnad College of Engineering, Hassan</college>
+    </student>
+
+    <projects>
+        <project>
+            <title>Personal Portfolio Website</title>
+            <description>A responsive portfolio website built using HTML, CSS, JavaScript, XML, and XSLT.</description>
+            <technology>HTML, CSS, JavaScript</technology>
+            <year>2024</year>
+        </project>
+
+        <project>
+            <title>Student Result Management</title>
+            <description>A basic web-based result management system.</description>
+            <technology>PHP, MySQL</technology>
+            <year>2023</year>
+        </project>
+
+        <project>
+            <title>XML + XSLT Demo Project</title>
+            <description>A sample XML dataset transformed into HTML using XSLT.</description>
+            <technology>XML, XSLT</technology>
+            <year>2024</year>
+        </project>
+    </projects>
+</portfolio>

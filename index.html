@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+/* ===== DARK TECH NEON PURPLE THEME ===== */
+body {
+    background: #0a0a0a;
+    color: #e6e6e6;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background: #111;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    border-bottom: 1px solid #b026ff;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #b026ff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    color: #fff;
+    text-shadow: 0 0 12px #b026ff, 0 0 24px #7a0fbd;
+}
+
+.container {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1, h2 {
+    color: #b026ff;
+    text-shadow: 0 0 10px #b026ff, 0 0 26px #7a0fbd;
+}
+
+.tab {
+    display: none;
+    padding-top: 24px;
+}
+
+.active {
+    display: block;
+}
+
+/* Skills */
+.skill-list { margin-top: 20px; }
+.skill {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 6px;
+    background:#151515;
+    border:1px solid #b026ff;
+    border-radius:6px;
+    font-size:15px;
+    transition:0.3s;
+}
+.skill:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px #b026ff, 0 0 22px #7a0fbd;
+}
+
+/* Project Card */
+.project-card {
+    border:1px solid #b026ff;
+    padding:16px;
+    margin-top:14px;
+    border-radius:8px;
+    background:#111;
+    box-shadow: 0 0 10px rgba(176,38,255,0.2);
+}
+
+/* Contact */
+input, textarea {
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:1px solid #b026ff;
+    border-radius:6px;
+    background:#0f0f0f;
+    color:#fff;
+}
+button.submit-btn {
+    background:#b026ff;
+    border:none;
+    padding:12px 20px;
+    margin-top:20px;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button.submit-btn:hover {
+    box-shadow:0 0 16px #b026ff;
+}
+
+/* Info box */
+.info-box {
+  background: #080808;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 38, 255, 0.4);
+  box-shadow: 0 0 15px rgba(176, 38, 255, 0.3), 0 0 30px rgba(122, 15, 189, 0.2);
+  margin-top: 20px;
+  animation: glowBox 2s infinite alternate;
+}
+.info-box h3 {
+  color: #b026ff;
+  margin-bottom: 6px;
+  text-shadow: 0 0 8px #b026ff, 0 0 16px #7a0fbd;
+}
+
+@keyframes glowBox {
+  from { box-shadow: 0 0 10px rgba(176,38,255,0.2); }
+  to   { box-shadow: 0 0 18px rgba(176,38,255,0.5); }
+}
+
+/* Cursor trail */
+.trail-dot {
+    width:10px;
+    height:10px;
+    background:#b026ff;
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:0.6;
+    filter:blur(3px);
+    animation:fadeDot 0.4s linear;
+}
+
+@keyframes fadeDot {
+  from { opacity:0.6; }
+  to   { opacity:0; }
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .container { padding: 18px; max-width: 96%; }
+  nav { flex-wrap: wrap; gap:8px; padding:10px; }
+  nav button { font-size:14px; padding:8px; }
+  .skill { font-size:13px; padding:8px 10px; }
+  .project-card { padding:12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <button onclick="openTab('home')">Home</button>
+    <button onclick="openTab('about')">About</button>
+    <button onclick="openTab('projects')">Projects</button>
+    <button onclick="openTab('xml')">XML + XSLT</button>
+    <button onclick="openTab('resume')">Resume</button>
+    <button onclick="openTab('contact')">Contact</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME TAB -->
+<section id="home" class="tab active">
+  <h1>Hello! Welcome to my Portfolio</h1>
+  <div class="info-box">
+    <h3>I'm Deeksha Shetty B N</h3>
+    <p>A focused Web Developer passionate about creating responsive and functional websites.</p>
+    <p>Here I share my projects, skills, education and achievements as part of my learning and development journey.</p>
+    <p><i>Thank you for visiting.</i></p>
+  </div>
+</section>
+
+<!-- ABOUT TAB -->
+<section id="about" class="tab">
+  <h2>About Me</h2>
+
+  <div class="info-box">
+     <h3>This is Deeksha Shetty B N</h3>
+     <img src="Myphoto.jpg" style="margin-top:14px; border:1px dashed #444; width:140px; height:140px;">
+     <p style="margin-top:18px;">
+       A focused and passionate Computer Science student eager to explore web development and data analytics.
+     </p>
+     <p><b>Degree:</b> Bachelor of Engineering – CSE</p>
+     <p><b>Institution:</b> Malnad College of Engineering</p>
+     <p><b>Batch:</b> 2023 – 2027</p>
+  </div>
+
+  <div class="info-box">
+     <h3>Skills</h3>
+     <div class="skill-list">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">Pandas</span>
+        <span class="skill">Matplotlib</span>
+        <span class="skill">Power BI</span>
+        <span class="skill">MySQL</span>
+     </div>
+  </div>
+
+  <div class="info-box">
+    <h3>Education</h3>
+    <p><b>B.E (CSE)</b> — Malnad College of Engineering (2023–2027), CGPA: 9.00</p>
+    <p><b>PUC</b> — APMC Mysore, 91.33%</p>
+    <p><b>SSLC</b> — KPS Basavapatna, 95.52%</p>
+  </div>
+
+  <div class="info-box">
+    <h3>Achievements</h3>
+    <ul>
+      <li>Volunteer at Pragyatha’23, Pragyatha’25, and Ignition.</li>
+      <li>Participant at Bangalore Tech Summit 2025.</li>
+      <li>1st place in Alankruthi event (Leo Club).</li>
+    </ul>
+  </div>
+
+  <div class="info-box">
+    <h3>Certifications</h3>
+    <ul>
+      <li>Certified for completing scratch tool</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS TAB -->
+<section id="projects" class="tab">
+  <h2>Projects</h2>
+  <div class="project-card">
+      <h3>Projects Coming Soon</h3>
+      <p>I have not completed any major projects yet.</p>
+  </div>
+</section>
+
+<!-- XML TAB -->
+<section id="xml" class="tab">
+  <h2>XML + XSLT Projects</h2>
+  <div class="project-card">
+     <h3>XML Dataset</h3>
+     <p>Click below to view XML data.</p>
+     <a href="projects.xml" style="color:#b026ff;">View XML File</a>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="tab">
+  <h2>Resume</h2>
+  <a href="Resume_deeksha.pdf" download>
+    <button class="submit-btn">Download Resume</button>
+  </a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="tab">
+  <h2>Contact</h2>
+
+  <form action="contact.php" method="POST" id="contactForm">
+    <input type="text" name="name" placeholder="Enter your name" required>
+    <input type="text" name="usn" placeholder="Enter USN" required>
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <input type="email" name="email" placeholder="Email ID" required>
+    <textarea name="message" placeholder="Your Message" rows="4"></textarea>
+    <button type="submit" name="submit" class="submit-btn">Submit</button>
+  </form>
+</section>
+
+</div>
+
+<!-- SCRIPTS -->
+<script>
+function openTab(tab){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+}
+
+/* Cursor Effect */
+document.addEventListener("mousemove", e => {
+   const dot = document.createElement("div");
+   dot.className="trail-dot";
+   dot.style.left = e.pageX+"px";
+   dot.style.top  = e.pageY+"px";
+   document.body.appendChild(dot);
+   setTimeout(()=>dot.remove(), 400);
+});
+
+/* Contact Form Validation */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+    const usn = this.usn.value.trim();
+    const phone = this.phone.value.trim();
+    const usnPattern = /^[A-Za-z0-9]{3,20}$/;
+
+    if(!usnPattern.test(usn)){
+        alert("Please enter a valid USN!");
+        e.preventDefault();
+        return;
+    }
+    if(!/^\d{10}$/.test(phone)){
+        alert("Phone number must be 10 digits!");
+        e.preventDefault();
+        return;
+    }
+});
+</script>
+
+</body>
+</html>
