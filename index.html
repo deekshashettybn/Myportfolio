@@ -1,320 +1,1060 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-/* ===== DARK TECH NEON PURPLE THEME ===== */
-body {
-    background: #0a0a0a;
-    color: #e6e6e6;
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    padding: 0;
-}
+    <meta name="description" content="Deeksha Shetty B N - Computer Science Engineering student, aspiring software engineer, cybersecurity and machine learning enthusiast.">
 
-nav {
-    background: #111;
-    padding: 14px;
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    border-bottom: 1px solid #b026ff;
-}
+    <title>Deeksha Shetty B N | Portfolio</title>
 
-nav button {
-    background: none;
-    border: none;
-    color: #b026ff;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
-nav button:hover {
-    color: #fff;
-    text-shadow: 0 0 12px #b026ff, 0 0 24px #7a0fbd;
-}
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-.container {
-    padding: 30px;
-    max-width: 900px;
-    margin: auto;
-}
-
-h1, h2 {
-    color: #b026ff;
-    text-shadow: 0 0 10px #b026ff, 0 0 26px #7a0fbd;
-}
-
-.tab {
-    display: none;
-    padding-top: 24px;
-}
-
-.active {
-    display: block;
-}
-
-/* Skills */
-.skill-list { margin-top: 20px; }
-.skill {
-    display: inline-block;
-    padding: 10px 14px;
-    margin: 6px;
-    background:#151515;
-    border:1px solid #b026ff;
-    border-radius:6px;
-    font-size:15px;
-    transition:0.3s;
-}
-.skill:hover {
-    transform: scale(1.2);
-    box-shadow: 0 0 12px #b026ff, 0 0 22px #7a0fbd;
-}
-
-/* Project Card */
-.project-card {
-    border:1px solid #b026ff;
-    padding:16px;
-    margin-top:14px;
-    border-radius:8px;
-    background:#111;
-    box-shadow: 0 0 10px rgba(176,38,255,0.2);
-}
-
-/* Contact */
-input, textarea {
-    width:100%;
-    margin-top:10px;
-    padding:12px;
-    border:1px solid #b026ff;
-    border-radius:6px;
-    background:#0f0f0f;
-    color:#fff;
-}
-button.submit-btn {
-    background:#b026ff;
-    border:none;
-    padding:12px 20px;
-    margin-top:20px;
-    border-radius:6px;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-button.submit-btn:hover {
-    box-shadow:0 0 16px #b026ff;
-}
-
-/* Info box */
-.info-box {
-  background: #080808;
-  padding: 20px;
-  border-radius: 10px;
-  border: 1px solid rgba(176, 38, 255, 0.4);
-  box-shadow: 0 0 15px rgba(176, 38, 255, 0.3), 0 0 30px rgba(122, 15, 189, 0.2);
-  margin-top: 20px;
-  animation: glowBox 2s infinite alternate;
-}
-.info-box h3 {
-  color: #b026ff;
-  margin-bottom: 6px;
-  text-shadow: 0 0 8px #b026ff, 0 0 16px #7a0fbd;
-}
-
-@keyframes glowBox {
-  from { box-shadow: 0 0 10px rgba(176,38,255,0.2); }
-  to   { box-shadow: 0 0 18px rgba(176,38,255,0.5); }
-}
-
-/* Cursor trail */
-.trail-dot {
-    width:10px;
-    height:10px;
-    background:#b026ff;
-    position:absolute;
-    border-radius:50%;
-    pointer-events:none;
-    opacity:0.6;
-    filter:blur(3px);
-    animation:fadeDot 0.4s linear;
-}
-
-@keyframes fadeDot {
-  from { opacity:0.6; }
-  to   { opacity:0; }
-}
-
-/* Responsive */
-@media (max-width: 760px) {
-  .container { padding: 18px; max-width: 96%; }
-  nav { flex-wrap: wrap; gap:8px; padding:10px; }
-  nav button { font-size:14px; padding:8px; }
-  .skill { font-size:13px; padding:8px 10px; }
-  .project-card { padding:12px; }
-}
-</style>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<nav>
-    <button onclick="openTab('home')">Home</button>
-    <button onclick="openTab('about')">About</button>
-    <button onclick="openTab('projects')">Projects</button>
-    <button onclick="openTab('xml')">XML + XSLT</button>
-    <button onclick="openTab('resume')">Resume</button>
-    <button onclick="openTab('contact')">Contact</button>
-</nav>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-<div class="container">
+    <!-- ================= NAVIGATION ================= -->
 
-<!-- HOME TAB -->
-<section id="home" class="tab active">
-  <h1>Hello! Welcome to my Portfolio</h1>
-  <div class="info-box">
-    <h3>I'm Deeksha Shetty B N</h3>
-    <p>A focused Web Developer passionate about creating responsive and functional websites.</p>
-    <p>Here I share my projects, skills, education and achievements as part of my learning and development journey.</p>
-    <p><i>Thank you for visiting.</i></p>
-  </div>
-</section>
+    <header class="header">
+        <nav class="navbar container">
 
-<!-- ABOUT TAB -->
-<section id="about" class="tab">
-  <h2>About Me</h2>
+            <a href="#home" class="logo">ds<span>.</span></a>
 
-  <div class="info-box">
-     <h3>This is Deeksha Shetty B N</h3>
-     <img src="Myphoto.jpg" style="margin-top:14px; border:1px dashed #444; width:140px; height:140px;">
-     <p style="margin-top:18px;">
-       A focused and passionate Computer Science student eager to explore web development and data analytics.
-     </p>
-     <p><b>Degree:</b> Bachelor of Engineering – CSE</p>
-     <p><b>Institution:</b> Malnad College of Engineering</p>
-     <p><b>Batch:</b> 2023 – 2027</p>
-  </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
 
-  <div class="info-box">
-     <h3>Skills</h3>
-     <div class="skill-list">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">Python</span>
-        <span class="skill">Pandas</span>
-        <span class="skill">Matplotlib</span>
-        <span class="skill">Power BI</span>
-        <span class="skill">MySQL</span>
-     </div>
-  </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn"
+                        aria-label="Switch to dark mode">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
 
-  <div class="info-box">
-    <h3>Education</h3>
-    <p><b>B.E (CSE)</b> — Malnad College of Engineering (2023–2027), CGPA: 9.00</p>
-    <p><b>PUC</b> — APMC Mysore, 91.33%</p>
-    <p><b>SSLC</b> — KPS Basavapatna, 95.52%</p>
-  </div>
+                <button id="menuToggle" class="icon-btn menu-toggle"
+                        aria-label="Open navigation"
+                        aria-controls="navLinks"
+                        aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
 
-  <div class="info-box">
-    <h3>Achievements</h3>
-    <ul>
-      <li>Volunteer at Pragyatha’23, Pragyatha’25, and Ignition.</li>
-      <li>Participant at Bangalore Tech Summit 2025.</li>
-      <li>1st place in Alankruthi event (Leo Club).</li>
-    </ul>
-  </div>
+        </nav>
+    </header>
 
-  <div class="info-box">
-    <h3>Certifications</h3>
-    <ul>
-      <li>Certified for completing scratch tool</li>
-    </ul>
-  </div>
-</section>
+    <main id="main-content">
 
-<!-- PROJECTS TAB -->
-<section id="projects" class="tab">
-  <h2>Projects</h2>
-  <div class="project-card">
-      <h3>Projects Coming Soon</h3>
-      <p>I have not completed any major projects yet.</p>
-  </div>
-</section>
+        <!-- ================= HOME ================= -->
 
-<!-- XML TAB -->
-<section id="xml" class="tab">
-  <h2>XML + XSLT Projects</h2>
-  <div class="project-card">
-     <h3>XML Dataset</h3>
-     <p>Click below to view XML data.</p>
-     <a href="projects.xml" style="color:#b026ff;">View XML File</a>
-  </div>
-</section>
+        <section class="hero container" id="home">
 
-<!-- RESUME -->
-<section id="resume" class="tab">
-  <h2>Resume</h2>
-  <a href="Resume_deeksha.pdf" download>
-    <button class="submit-btn">Download Resume</button>
-  </a>
-</section>
+            <div class="hero-content reveal">
 
-<!-- CONTACT -->
-<section id="contact" class="tab">
-  <h2>Contact</h2>
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    Open to career opportunities
+                </div>
 
-  <form action="contact.php" method="POST" id="contactForm">
-    <input type="text" name="name" placeholder="Enter your name" required>
-    <input type="text" name="usn" placeholder="Enter USN" required>
-    <input type="text" name="phone" placeholder="Phone Number" required>
-    <input type="email" name="email" placeholder="Email ID" required>
-    <textarea name="message" placeholder="Your Message" rows="4"></textarea>
-    <button type="submit" name="submit" class="submit-btn">Submit</button>
-  </form>
-</section>
+                <p class="eyebrow">HELLO, NICE TO MEET YOU!</p>
 
-</div>
+                <h1>Deeksha<br>Shetty B N<span>.</span></h1>
 
-<!-- SCRIPTS -->
-<script>
-function openTab(tab){
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.getElementById(tab).classList.add('active');
-}
+                <h2 class="hero-subtitle">Aspiring Software Engineer</h2>
 
-/* Cursor Effect */
-document.addEventListener("mousemove", e => {
-   const dot = document.createElement("div");
-   dot.className="trail-dot";
-   dot.style.left = e.pageX+"px";
-   dot.style.top  = e.pageY+"px";
-   document.body.appendChild(dot);
-   setTimeout(()=>dot.remove(), 400);
-});
+                <p class="hero-description">
+                    Final-year Computer Science Engineering student
+                    passionate about software development, cybersecurity,
+                    machine learning and building meaningful technology solutions.
+                </p>
 
-/* Contact Form Validation */
-document.getElementById('contactForm').addEventListener('submit', function(e){
-    const usn = this.usn.value.trim();
-    const phone = this.phone.value.trim();
-    const usnPattern = /^[A-Za-z0-9]{3,20}$/;
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Explore my work
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
 
-    if(!usnPattern.test(usn)){
-        alert("Please enter a valid USN!");
-        e.preventDefault();
-        return;
-    }
-    if(!/^\d{10}$/.test(phone)){
-        alert("Phone number must be 10 digits!");
-        e.preventDefault();
-        return;
-    }
-});
-</script>
+                    <a href="Resume_deeksha.pdf" class="btn btn-outline" download>
+                        <i class="fa-solid fa-download"></i>
+                        Download CV
+                    </a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/deekshashettybn"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <!-- Add your LinkedIn link in script.js -->
+                    <a href="#" data-linkedin aria-label="LinkedIn" hidden>
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="mailto:deekshashettybn@gmail.com"
+                       aria-label="Email">
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual reveal">
+
+                <div class="photo-decoration"></div>
+
+                <div class="photo-frame">
+                    <img src="Myphoto.jpg"
+                         alt="Deeksha Shetty B N"
+                         class="profile-photo">
+                </div>
+
+                <div class="photo-caption">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Hassan, Karnataka, India
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-section container">
+
+            <div class="stats-grid reveal">
+
+                <div class="stat-item">
+                    <h3>8.83<span>/10</span></h3>
+                    <p>Current CGPA</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>03</h3>
+                    <p>Featured Projects</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>05</h3>
+                    <p>Certifications</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>2027</h3>
+                    <p>Expected Graduation</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+
+        <section id="about" class="section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">01 — GET TO KNOW ME</p>
+                    <h2>A little about me<span>.</span></h2>
+                    <p>Curiosity, creativity and a passion for technology.</p>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-text reveal">
+
+                        <h3>Turning knowledge into meaningful solutions.</h3>
+
+                        <p>
+                            I am a final-year Bachelor of Engineering student
+                            specializing in Computer Science and Engineering at
+                            Malnad College of Engineering, Hassan, with a CGPA
+                            of 8.83 out of 10.
+                        </p>
+
+                        <p>
+                            My interests include software development, machine
+                            learning, product security and cybersecurity.
+                            I have a strong academic foundation in programming,
+                            data structures, operating systems, computer networks
+                            and database management systems.
+                        </p>
+
+                        <p>
+                            Through academic projects, I have explored full-stack
+                            web development, data analysis, classical machine
+                            learning and quantum computing. I am also familiar
+                            with cybersecurity fundamentals, including
+                            cryptography, authentication and network security.
+                        </p>
+
+                        <p>
+                            I enjoy solving problems, learning emerging
+                            technologies and collaborating with others to build
+                            practical, secure and reliable software solutions.
+                        </p>
+
+                    </div>
+
+                    <div class="interest-grid reveal">
+
+                        <article class="interest-card">
+                            <i class="fa-solid fa-code"></i>
+                            <h3>Software Development</h3>
+                            <p>Building functional and reliable applications.</p>
+                        </article>
+
+                        <article class="interest-card">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <h3>Cybersecurity</h3>
+                            <p>Exploring product security and secure systems.</p>
+                        </article>
+
+                        <article class="interest-card">
+                            <i class="fa-solid fa-brain"></i>
+                            <h3>Machine Learning</h3>
+                            <p>Transforming data into intelligent solutions.</p>
+                        </article>
+
+                        <article class="interest-card">
+                            <i class="fa-solid fa-atom"></i>
+                            <h3>Emerging Technologies</h3>
+                            <p>Exploring quantum computing and modern AI.</p>
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= EDUCATION ================= -->
+
+        <section id="education" class="section alternate-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">02 — MY ACADEMIC JOURNEY</p>
+                    <h2>Education<span>.</span></h2>
+                    <p>A strong foundation for continuous learning.</p>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="education-top">
+                                <span class="tag">2023 – 2027</span>
+                                <span class="grade">CGPA: 8.83/10</span>
+                            </div>
+
+                            <h3>Bachelor of Engineering</h3>
+                            <h4>Computer Science and Engineering</h4>
+
+                            <p>
+                                Malnad College of Engineering,
+                                Hassan, Karnataka
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div class="education-card">
+
+                            <div class="education-top">
+                                <span class="tag">2023</span>
+                                <span class="grade">91.33%</span>
+                            </div>
+
+                            <h3>Pre-University Course</h3>
+                            <h4>Physics, Chemistry, Mathematics & Biology</h4>
+
+                            <p>Adichunchanagiri PU College, Mysore</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+
+                        <div class="education-card">
+
+                            <div class="education-top">
+                                <span class="tag">SSLC</span>
+                                <span class="grade">95.5%</span>
+                            </div>
+
+                            <h3>Secondary School Education</h3>
+                            <h4>SSLC</h4>
+
+                            <p>Karnataka Public School, Basavapattna</p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TECHNICAL SKILLS ================= -->
+
+        <section id="skills" class="section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">03 — MY TOOLKIT</p>
+                    <h2>Technical skills<span>.</span></h2>
+                    <p>Technologies and concepts I have worked with.</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <h3>Programming Languages</h3>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>C</span>
+                            <span>JavaScript</span>
+                            <span>PHP</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <h3>Web Technologies</h3>
+
+                        <div class="tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Node.js</span>
+                            <span>Express.js</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+
+                        <h3>Databases</h3>
+
+                        <div class="tags">
+                            <span>MySQL</span>
+                            <span>MongoDB</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>Data Science & ML</h3>
+
+                        <div class="tags">
+                            <span>Pandas</span>
+                            <span>NumPy</span>
+                            <span>Matplotlib</span>
+                            <span>Scikit-learn</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <h3>Cybersecurity Fundamentals</h3>
+
+                        <div class="tags">
+                            <span>Cryptography</span>
+                            <span>Encryption</span>
+                            <span>Decryption</span>
+                            <span>RSA Algorithm</span>
+                            <span>Digital Signatures</span>
+                            <span>Authentication</span>
+                            <span>Network Security</span>
+                            <span>Firewalls</span>
+                            <span>IDS</span>
+                            <span>Access Control</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-computer"></i>
+                        </div>
+
+                        <h3>Computer Science Fundamentals</h3>
+
+                        <div class="tags">
+                            <span>Data Structures</span>
+                            <span>OOP</span>
+                            <span>DBMS</span>
+                            <span>Operating Systems</span>
+                            <span>Computer Networks</span>
+                            <span>SDLC</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                        <h3>Tools & Platforms</h3>
+
+                        <div class="tags">
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Visual Studio Code</span>
+                            <span>Power BI</span>
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+
+                        <h3>Soft Skills</h3>
+
+                        <div class="tags">
+                            <span>Analytical Thinking</span>
+                            <span>Problem-Solving</span>
+                            <span>Communication</span>
+                            <span>Teamwork</span>
+                            <span>Adaptability</span>
+                            <span>Time Management</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section id="projects" class="section alternate-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">04 — SELECTED WORK</p>
+                    <h2>Featured projects<span>.</span></h2>
+                    <p>Applying technical knowledge to real-world problems.</p>
+                </div>
+
+                <div class="project-filters reveal">
+
+                    <button class="filter-btn active"
+                            data-filter="all" aria-pressed="true">
+                        All Projects
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="ml" aria-pressed="false">
+                        Machine Learning
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="web" aria-pressed="false">
+                        Web Development
+                    </button>
+
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Project 1 -->
+
+                    <article class="project-card reveal"
+                             data-category="ml">
+
+                        <div class="project-cover cover-heart">
+
+                            <span class="project-number">01</span>
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                            <span class="cover-label">Quantum ML × Healthcare</span>
+
+                        </div>
+
+                        <div class="project-body">
+
+                            <p class="project-type">MAJOR PROJECT</p>
+
+                            <h3>
+                                Hybrid Quantum–Classical Approach for
+                                Early Heart Disease Prediction
+                            </h3>
+
+                            <p>
+                                A hybrid machine learning classification system
+                                integrating quantum and classical algorithms
+                                to explore early heart disease prediction.
+                            </p>
+
+                            <div class="project-metrics">
+
+                                <div>
+                                    <strong>88.89%</strong>
+                                    <span>Test Accuracy</span>
+                                </div>
+
+                                <div>
+                                    <strong>91.25%</strong>
+                                    <span>ROC-AUC</span>
+                                </div>
+
+                                <div>
+                                    <strong>270</strong>
+                                    <span>Records</span>
+                                </div>
+
+                            </div>
+
+                            <div class="tags">
+                                <span>Python</span>
+                                <span>Quantum SVM</span>
+                                <span>Random Forest</span>
+                                <span>Gradient Boosting</span>
+                                <span>PCA</span>
+                            </div>
+
+                            <button class="project-link"
+                                    data-project="heart">
+                                View Project Details
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Project 2 -->
+
+                    <article class="project-card reveal"
+                             data-category="web">
+
+                        <div class="project-cover cover-vaccine">
+
+                            <span class="project-number">02</span>
+
+                            <i class="fa-solid fa-syringe"></i>
+
+                            <span class="cover-label">Full Stack × Healthcare</span>
+
+                        </div>
+
+                        <div class="project-body">
+
+                            <p class="project-type">FULL-STACK DEVELOPMENT</p>
+
+                            <h3>
+                                Smart E-Vaccination Management and
+                                Automated Reminder System
+                            </h3>
+
+                            <p>
+                                A web-based healthcare application designed
+                                to manage vaccination information and
+                                support automated reminders.
+                            </p>
+
+                            <div class="tags">
+                                <span>JavaScript</span>
+                                <span>Node.js</span>
+                                <span>Express.js</span>
+                                <span>MongoDB</span>
+                            </div>
+
+                            <button class="project-link"
+                                    data-project="vaccination">
+                                View Project Details
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Project 3 -->
+
+                    <article class="project-card reveal"
+                             data-category="web">
+
+                        <div class="project-cover cover-portfolio">
+
+                            <span class="project-number">03</span>
+
+                            <i class="fa-solid fa-laptop-code"></i>
+
+                            <span class="cover-label">Design × Development</span>
+
+                        </div>
+
+                        <div class="project-body">
+
+                            <p class="project-type">WEB DEVELOPMENT</p>
+
+                            <h3>Personal Portfolio Website</h3>
+
+                            <p>
+                                A responsive professional portfolio website
+                                showcasing my academic background, technical
+                                skills, projects, certifications and achievements.
+                            </p>
+
+                            <div class="tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>GitHub Pages</span>
+                            </div>
+
+                            <button class="project-link"
+                                    data-project="portfolio">
+                                View Project Details
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= RESEARCH ================= -->
+
+        <section id="research" class="section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">05 — EXPLORING KNOWLEDGE</p>
+                    <h2>Research publication<span>.</span></h2>
+                    <p>Exploring the intersection of computing and healthcare.</p>
+                </div>
+
+                <article class="research-card reveal">
+
+                    <div class="research-icon">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+
+                    <div class="research-content">
+
+                        <span class="tag">Survey Paper</span>
+
+                        <h3>
+                            A Hybrid Quantum–Classical Approach for
+                            Early Heart Disease Prediction: A Survey
+                        </h3>
+
+                        <p>
+                            A published survey paper exploring classical
+                            machine learning approaches, quantum computing
+                            concepts and the integration of quantum and
+                            classical techniques for early heart disease prediction.
+                        </p>
+
+                        <div class="tags">
+                            <span>Quantum Computing</span>
+                            <span>Machine Learning</span>
+                            <span>Healthcare</span>
+                            <span>Research</span>
+                        </div>
+
+                        <a href="#" class="project-link"
+                           data-publication hidden>
+                            Read Publication
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CERTIFICATIONS ================= -->
+
+        <section id="certifications" class="section alternate-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">06 — CONTINUOUS LEARNING</p>
+                    <h2>Certifications<span>.</span></h2>
+                    <p>Strengthening my knowledge beyond the classroom.</p>
+                </div>
+
+                <div class="certifications-grid">
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div class="certificate-info">
+                            <p class="issuer">IBM</p>
+                            <h3>Getting Started with Generative AI</h3>
+
+                            <a href="#" data-certificate="ibm"
+                               class="certificate-link" hidden>
+                                View Certificate
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div class="certificate-info">
+                            <p class="issuer">Infosys Springboard</p>
+                            <h3>Data Warehousing and Essentials</h3>
+
+                            <a href="#" data-certificate="infosys"
+                               class="certificate-link" hidden>
+                                View Certificate
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div class="certificate-info">
+                            <p class="issuer">NPTEL</p>
+                            <h3>Social Networks</h3>
+
+                            <a href="#" data-certificate="social"
+                               class="certificate-link" hidden>
+                                View Certificate
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div class="certificate-info">
+                            <p class="issuer">NPTEL</p>
+                            <h3>Human Computer Interaction</h3>
+
+                            <a href="#" data-certificate="hci"
+                               class="certificate-link" hidden>
+                                View Certificate
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+
+                        <div class="certificate-info">
+                            <p class="issuer">NPTEL</p>
+                            <h3>Soft Skills</h3>
+
+                            <a href="#" data-certificate="softskills"
+                               class="certificate-link" hidden>
+                                View Certificate
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+
+        <section id="contact" class="section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <p class="eyebrow">07 — LET'S CONNECT</p>
+                    <h2>Get in touch<span>.</span></h2>
+
+                    <p>
+                        Open to internships, graduate engineering roles
+                        and professional collaborations.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info reveal">
+
+                        <h3>Let's build something meaningful.</h3>
+
+                        <p>
+                            Whether it is an opportunity, a project,
+                            or a conversation about technology,
+                            I would love to hear from you.
+                        </p>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+
+                            <div>
+                                <span>Email</span>
+                                <a href="mailto:deekshashettybn@gmail.com">
+                                    deekshashettybn@gmail.com
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div>
+                                <span>Location</span>
+                                <p>Hassan, Karnataka, India</p>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+
+                            <div>
+                                <span>Languages</span>
+                                <p>English, Kannada, Hindi</p>
+                            </div>
+
+                        </div>
+
+                        <div class="social-links">
+
+                            <a href="https://github.com/deekshashettybn"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+
+                            <a href="#" data-linkedin
+                               aria-label="LinkedIn" hidden>
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+
+                            <a href="mailto:deekshashettybn@gmail.com"
+                               aria-label="Email">
+                                <i class="fa-regular fa-envelope"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <form id="contactForm" class="contact-form reveal">
+
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name"
+                                   placeholder="Enter your name"
+                                   autocomplete="name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject"
+                                   placeholder="What would you like to discuss?"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5"
+                                      placeholder="Write your message here..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Open Email App
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+
+                        <p class="form-note">
+                            This form opens your email application
+                            with a prepared message.
+                        </p>
+
+                        <p id="formStatus" role="status"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="#home" class="logo">ds<span>.</span></a>
+
+            <p>
+                &copy; <span id="year">2026</span> Deeksha Shetty B N.
+                Designed & developed with care.
+            </p>
+
+            <a href="#home" class="footer-link">
+                Back to top
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= PROJECT MODAL ================= -->
+
+    <dialog id="projectModal" class="project-modal">
+
+        <button class="modal-close icon-btn"
+                id="modalClose"
+                aria-label="Close project details">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="modalContent"></div>
+
+    </dialog>
+
+    <!-- Back to top button -->
+
+    <button id="backToTop" class="back-to-top"
+            aria-label="Back to top" hidden>
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
